@@ -4,9 +4,10 @@ A lightweight SQLite-based memory system with full-text search for fast, relevan
 
 ## Setup
 
+Needs Node 24, like OpenClaw. There is nothing to install: it uses the SQLite that comes with Node.
+
 ```bash
-npm install
-node rebuild-db.js  # Initial build
+node tools/memory-db/rebuild-db.js  # Initial build, from the workspace folder
 ```
 
 ## Usage

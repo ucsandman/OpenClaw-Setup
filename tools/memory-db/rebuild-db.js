@@ -1,10 +1,10 @@
-const Database = require('better-sqlite3');
+const { DatabaseSync: Database } = require('node:sqlite');
 const fs = require('fs');
 const path = require('path');
-const glob = require('glob');
 
 const DB_PATH = path.join(__dirname, 'memory.db');
-const MEMORY_GLOB = '../../memory/**/*.md';
+const WORKSPACE = path.join(__dirname, '../..');
+const MEMORY_GLOB = 'memory/**/*.md';
 
 function rebuildDatabase() {
   // Remove old DB
@@ -24,15 +24,14 @@ function rebuildDatabase() {
   `);
   
   // Find all memory files
-  const files = glob.sync(MEMORY_GLOB, { cwd: __dirname });
+  const files = fs.globSync(MEMORY_GLOB, { cwd: WORKSPACE });
   console.log(`Indexing ${files.length} memory files...`);
   
   const insert = db.prepare('INSERT INTO memories (path, content) VALUES (?, ?)');
   
   for (const file of files) {
-    const content = fs.readFileSync(file, 'utf-8');
-    const relativePath = path.relative(path.join(__dirname, '../..'), file);
-    insert.run(relativePath, content);
+    const content = fs.readFileSync(path.join(WORKSPACE, file), 'utf-8');
+    insert.run(file, content);
   }
   
   db.close();

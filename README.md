@@ -103,6 +103,20 @@ See `meditations.md` for the index and `reflections/` for examples.
 - All examples are templates — replace with your own content
 - Review `AGENTS.md` security section before running
 
+## Optional: approve risky commands first
+
+The rules in `AGENTS.md` ask your assistant to be careful. [DashClaw](https://github.com/ucsandman/DashClaw), also by Wes Sander, adds a check outside the assistant. Its plugin checks tool calls in the OpenClaw gateway before they run. A new install holds a short list of commands, such as `rm -rf ~` and `git push --force origin main`, until you approve them. If you don't answer, the command doesn't run.
+
+DashClaw is open source and can run on your own computer. With OpenClaw already installed:
+
+```powershell
+npm install -g @dashclaw/cli
+dashclaw install openclaw
+openclaw gateway restart
+```
+
+The installer walks you through the setup. It adds a marked DashClaw section to the `AGENTS.md` in your OpenClaw workspace and keeps a backup of that file.
+
 ## Related
 
 - [OpenClaw](https://github.com/openclaw/openclaw) — The platform this workspace is designed for
