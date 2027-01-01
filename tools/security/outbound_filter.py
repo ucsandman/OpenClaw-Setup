@@ -64,6 +64,9 @@ def main():
     parser.add_argument('--check', type=str, help='Text to check')
     parser.add_argument('--file', type=str, help='File to check')
     args = parser.parse_args()
+
+    # Windows pipes default to an encoding that cannot print the symbols below.
+    sys.stdout.reconfigure(encoding='utf-8')
     
     if args.check:
         text = args.check

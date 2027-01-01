@@ -1,10 +1,13 @@
-const Database = require('better-sqlite3');
-const fs = require('fs');
+const { DatabaseSync: Database } = require('node:sqlite');
 const path = require('path');
 
 const DB_PATH = path.join(__dirname, 'memory.db');
 
 function searchMemory(query, limit = 5) {
+  // Quote each word, so punctuation in a question is not read as FTS5 syntax.
+  const match = (query.match(/[\p{L}\p{N}_]+/gu) || []).map((w) => `"${w}"`).join(' ');
+  if (!match) return [];
+
   const db = new Database(DB_PATH);
   
   // FTS5 search
@@ -16,7 +19,7 @@ function searchMemory(query, limit = 5) {
     LIMIT ?
   `);
   
-  const results = stmt.all(query, limit);
+  const results = stmt.all(match, limit);
   db.close();
   
   return results.map(r => ({
